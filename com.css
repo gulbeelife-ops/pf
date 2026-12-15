@@ -641,11 +641,11 @@ p {
     cursor: default;
 }
 
-.sec5 .item1 .title-wrap span:hover {
+/*.sec5 .item1 .title-wrap span:hover {
     background-color: #000;
     color: #fff;
     transform: translateY(-6px);
-}
+}*/
 
 /* 하단 6단 카테고리 탭 영역 (.item2) */
 .sec5 .item2 {
