@@ -1,0 +1,270 @@
+
+/* 2. 메인배너 + 메뉴 */
+.main-banner-menu {
+  width: 100%;
+}
+
+/* 2-1. 메인 */
+.main {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main .letter-boxes {
+  display: flex;
+  gap: 8px;
+}
+
+.main .letter-boxes span {
+  width: 50px;
+  height: 50px;
+  border: 1px solid #333333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 700;
+  color: #111111;
+}
+
+/* 2-2. 메뉴 */
+.menu {
+  width: 100%;
+  padding: 0 50px;
+}
+
+.menu ul {
+  display: flex;
+  border: 1px solid #333333;
+}
+
+.menu li {
+  flex: 1;
+  border-right: 1px solid #333333;
+}
+
+.menu li:last-child {
+  border-right: none;
+}
+
+.menu li a {
+  position: relative;
+  overflow: hidden; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 54px;
+  font-size: 11px;
+  font-weight: 700;
+  gap: 4px;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+/* .menu li a::before {
+  content: "";
+  position: absolute;
+  top: 100%; 
+  left: 50%;
+  width: 320px; 
+  height: 320px;
+  background-color: #2563eb; 
+  border-radius: 42%; 
+  transform: translateX(-50%) rotate(0deg);
+  transition: top 0.6s ease, transform 0.8s ease;
+  z-index: -1;
+}
+
+.menu li a:hover {
+  color: #ffffff;
+}
+
+.menu li a:hover::before {
+  top: -120%;
+  transform: translateX(-50%) rotate(180deg);
+} 
+
+.menu li a:hover .dot {
+  background-color: #ffffff;
+}
+
+.menu .dot {
+  width: 3px;
+  height: 3px;
+  background-color: #d67ba8;
+  border-radius: 50%;
+  display: inline-block;
+  margin-bottom: 2px;
+} */
+
+
+/*.menu active*/
+.menu.active{
+  position: fixed;
+  top:80px;
+  left: 0;
+  z-index: 111;
+  background-color: #fff;
+}
+/* 3. WRAP */
+.wrap {
+  width: 100%;
+  margin-top: 20px;
+  padding: 0 50px;
+}
+
+/* 섹션 공통 박스 (SNS, CARD, BANNER) */
+.section-box {
+  border: 1px solid #333;
+  margin-bottom: 40px;
+}
+
+.section-header {
+  padding: 30px;
+  border-bottom: 1px solid #333333;
+  display: flex;
+  align-items: center;
+}
+
+.section-header h2 {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.section-header h2 strong {
+  font-weight: 700;
+}
+
+/* 그리드 카드 레이아웃 */
+.card-grid {
+  display: grid;
+}
+.cr3{
+  grid-template-columns: repeat(3, 1fr);
+}
+.cr2{
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card-item::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 100%;
+  background-color: #333;
+  position: absolute;
+  left:100%;
+  top:0;
+  z-index: 55;
+}
+.card-item::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: #333;
+  position: absolute;
+  left:0;
+  top:100%;
+  z-index: 55;
+}
+
+/* .cr3 .card-item:nth-child(3n) {
+  border-right: none;
+}
+.cr3 .card-item:nth-child(n+4) {
+  border-bottom: none;
+}
+
+.cr2 .card-item:nth-child(2n) {
+  border-right: none;
+}
+.cr2 .card-item:last-child {
+  border-bottom: none;
+} */
+
+
+/* 썸네일 영역 */
+.card-item .thumb {
+  width: 100%;
+  height: 500px;
+  background: linear-gradient(180deg, #d6d6d6 0%, #ffffff 70%);
+  border-bottom: 1px solid #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  
+}
+.card-item .thumb:hover .web-hov-box{top:0;}
+.card-item .thumb .web-hov-box{
+  position: absolute;
+  top:100%;
+  left:0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  transition: 1s;
+}
+.card-item .thumb .web-hov-box .web-link-wrap{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+.card-item .thumb .web-hov-box .web-link-wrap li{
+  border: 1px solid #fff;
+  padding: 10px;
+  border-radius: 5px;
+}
+.card-item .thumb .web-hov-box .web-link-wrap li a{
+  display: flex;
+  gap:10px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.card-item .thumb .web-hov-box .web-link-wrap li a span{
+  font-weight: 600;
+}
+.card-item .thumb .web-hov-box .web-link-wrap li:hover{
+  background-color: #fff;
+}
+.card-item .thumb .web-hov-box .web-link-wrap li:hover span{color:#000;}
+.card-item .thumb .web-hov-box .web-link-wrap li:hover .web-link{filter: invert(1);}
+/* 카드 하단 텍스트 영역 */
+.card-item .info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+}
+
+.card-item .info .tool{
+  display: flex;
+  gap: 20px;
+}
+
+.card-item .info .tool strong {
+  font-weight: 700;
+  color: #111111;
+}
+
+.card-item .info .tool span {
+  color: #999999;
+}
+
+#detail .card-item .thumb img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
