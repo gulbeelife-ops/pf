@@ -572,7 +572,20 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
+  isolation: isolate;
 }
+.sec3 .item3 .link-wrap li::before,
+.sec4 .item3 .link-wrap li::before{
+  content: "";
+  width: 0%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #000;
+  transition: 0.4s;
+  z-index: -1;
+} 
 .sec3 .item3 .link-wrap li::after,
 .sec4 .item3 .link-wrap li::after
 {
@@ -591,11 +604,20 @@ p {
 {
   border-bottom: none;
 }
+/* 호버 효과 */
+.sec3 .item3 .link-wrap li:hover,
+.sec4 .item3 .link-wrap li:hover{color: #fff;}
+
 .sec3 .item3 .link-wrap li:hover::after,
 .sec4 .item3 .link-wrap li:hover::after
 {
   opacity: 1;
   transform: translateX(20px);
+  color:#fff;
+}
+.sec3 .item3 .link-wrap li:hover::before,
+.sec4 .item3 .link-wrap li:hover::before{
+  width: 100%;
 }
 
 /*섹션5*/
