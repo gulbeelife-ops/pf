@@ -220,6 +220,9 @@
   gap: 10px;
   width: 100%;
 }
+#web .card-item:last-child .thumb .web-hov-box .web-link-wrap{
+  grid-template-columns: 1fr;
+}
 .card-item .thumb .web-hov-box .web-link-wrap li{
   border: 1px solid #fff;
   padding: 10px;

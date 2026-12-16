@@ -143,19 +143,11 @@
                     <div class="list">
                         <div class="ca-li">
                             <p>2026.08 ~ 2027.01</p>
-                            <p>그린수료</p>
+                            <p>인천 그린컴퓨터 아카데미 수료</p>
                         </div>
                         <div class="ca-li">
                             <p>2025.03 ~ 2026.05</p>
                             <p>웹클릭 재직</p>
-                        </div>
-                        <div class="ca-li">
-                            <p>기간</p>
-                            <p>경력명</p>
-                        </div>
-                        <div class="ca-li">
-                            <p>기간</p>
-                            <p>경력명</p>
                         </div>
                     </div>
                 </div>
@@ -226,10 +218,11 @@
                 </div>
                 <div class="item item3">
                     <ul class="link-wrap">
-                        <li class="design-pop" style="cursor: pointer;">디자인 기획서 링크</li>
-                        <li><a href="" target="_blank">피그마 링크</a></li>
-                        <li><a href="" target="_blank">기능 페이지 링크</a></li>
-                        <li><a href="" target="_blank">퍼블리싱 링크</a></li>
+                        <li class="design-pop-btn" style="cursor: pointer;">디자인 기획서 </li>
+                        <li><a href="https://www.figma.com/design/bS43yn51Obo916pCel0jxE/%ED%94%BC%EA%B7%B8%EB%A7%88---%EC%9C%A0%ED%95%9C%EC%96%91%ED%96%89%EC%8B%9C%EC%95%88?node-id=0-1&t=wV6Nz8XTD3E0BPRm-1"
+                                target="_blank">피그마 링크</a></li>
+                        <li><a href="#" target="_blank">기능 페이지 링크</a></li>
+                        <li><a href="https://kwjproject4.netlify.app/" target="_blank">퍼블리싱 링크</a></li>
                     </ul>
                 </div>
             </div>
@@ -265,10 +258,11 @@
                 </div>
                 <div class="item item3">
                     <ul class="link-wrap">
-                        <li class="design-pop" style="cursor: pointer;">디자인 기획서 링크</li>
-                        <li><a href="" target="_blank">피그마 링크</a></li>
-                        <li><a href="" target="_blank">기능 페이지 링크</a></li>
-                        <li><a href="" target="_blank">퍼블리싱 링크</a></li>
+                        <li class="design-pop-btn" style="cursor: pointer;">디자인 기획서 </li>
+                        <li><a href="https://www.figma.com/design/0gCcWdFuik00LBGdRmLEvz/%ED%94%BC%EA%B7%B8%EB%A7%88---%EB%AA%A8%EB%82%98%EB%AF%B8%EC%8B%9C%EC%95%88?node-id=0-1&t=HCeJjCVOhMzQL2IA-1"
+                                target="_blank">피그마 링크</a></li>
+                        <li><a href="#" target="_blank">기능 페이지 링크</a></li>
+                        <li><a href="https://kwjkwj.cafe24.com/" target="_blank">카페24 링크</a></li>
                     </ul>
                 </div>
             </div>
@@ -360,6 +354,19 @@
             </div>
         </div>
     </div>
+    <div class="design-pop">
+        <div class="bg">
+            <div class="x-btn">
+                <div class="bar bar1"></div>
+                <div class="bar bar2"></div>
+            </div>
+        </div>
+        <div class="cont">
+            <div class="tit">
+                <p class="fs24 fw900">준비중입니다.</p>
+            </div>
+        </div>
+    </div>
 </body>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/fullpage.js/dist/fullpage.min.js"></script>
@@ -372,7 +379,7 @@
         /*navigationPosition:'left',인디케이트 위치 변경*/
         scrollingSpeed: 1000,
         responsiveWidth: 800, /*800 이하에서 휠사용x*/
-
+        
         afterLoad: function (a, b) {
             if (b.index == 1) {
                 perFunc1(95, 3000)
@@ -387,8 +394,9 @@
                 $('.per-li').width(0)
             }
         }
-    });
 
+    })
+    
     function perFunc1(aa, bb) {
         $('.p1').animate({ width: aa + '%' }, bb)
         $('.p1 .percent').animate(
@@ -458,6 +466,37 @@
             }, 450);
         });
     });
+    function closeDesignPop() {
+        $('.design-pop').removeClass('is-open').fadeOut(200);
+        $('body').off('wheel.designPop mousewheel.designPop');
+        if (window.myFullpage) {
+            myFullpage.setMouseWheelScrolling(true);
+            myFullpage.setAllowScrolling(true);
+        }
+    }
+
+    $('.design-pop .x-btn').on('click', closeDesignPop);
+
+    $('.design-pop-btn').on('click', function () {
+        $('.design-pop').fadeIn(200).addClass('is-open');
+
+        $('body').on('wheel.designPop mousewheel.designPop', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        });
+
+        if (window.myFullpage) {
+            myFullpage.setMouseWheelScrolling(false);
+            myFullpage.setAllowScrolling(false);
+        }
+    });
+
+    $(document).on('keydown', function (e) {
+        if (e.key === 'Escape' && $('.design-pop').hasClass('is-open')) {
+            closeDesignPop();
+        }
+    });
+
     $(function () {
         var $sec5Item1 = $('.sec5 .item1');
         var $panels = $('.sec5 .preview-panel');
@@ -474,6 +513,7 @@
             $panels.removeClass('is-active');
         });
     });
+    
 </script>
 
 </html>
