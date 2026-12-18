@@ -1,4 +1,3 @@
-
 /* 2. 메인배너 + 메뉴 */
 .main-banner-menu {
   width: 100%;
@@ -53,7 +52,7 @@
 
 .menu li a {
   position: relative;
-  overflow: hidden; 
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -101,11 +100,10 @@
   margin-bottom: 2px;
 } */
 
-
 /*.menu active*/
-.menu.active{
+.menu.active {
   position: fixed;
-  top:80px;
+  top: 80px;
   left: 0;
   z-index: 111;
   background-color: #fff;
@@ -143,10 +141,10 @@
 .card-grid {
   display: grid;
 }
-.cr3{
+.cr3 {
   grid-template-columns: repeat(3, 1fr);
 }
-.cr2{
+.cr2 {
   grid-template-columns: repeat(2, 1fr);
 }
 
@@ -157,8 +155,8 @@
   height: 100%;
   background-color: #333;
   position: absolute;
-  left:100%;
-  top:0;
+  left: 100%;
+  top: 0;
   z-index: 55;
 }
 .card-item::after {
@@ -168,8 +166,8 @@
   height: 1px;
   background-color: #333;
   position: absolute;
-  left:0;
-  top:100%;
+  left: 0;
+  top: 100%;
   z-index: 55;
 }
 
@@ -187,7 +185,6 @@
   border-bottom: none;
 } */
 
-
 /* 썸네일 영역 */
 .card-item .thumb {
   width: 100%;
@@ -198,61 +195,72 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  
 }
-.card-item .thumb:hover .web-hov-box{top:0; opacity: 1;}
-.card-item .thumb .web-hov-box{
+.card-item .thumb > img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.card-item .thumb:hover .web-hov-box {
+  opacity: 1;
+}
+.card-item .thumb .web-hov-box {
   position: absolute;
-  top:0;
-  left:0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0,0,0,0.5);
+  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 50px;
-  transition: 1s;
+  transition: 0.5s;
   opacity: 0;
 }
-.card-item .thumb .web-hov-box .web-link-wrap{
+.card-item .thumb .web-hov-box .web-link-wrap {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   width: 100%;
 }
-#web .card-item:last-child .thumb .web-hov-box .web-link-wrap{
+#web .card-item:last-child .thumb .web-hov-box .web-link-wrap {
   grid-template-columns: 1fr;
 }
-.card-item .thumb .web-hov-box .web-link-wrap li{
+.card-item .thumb .web-hov-box .web-link-wrap li {
   border: 1px solid #fff;
   padding: 10px;
   border-radius: 5px;
 }
-.card-item .thumb .web-hov-box .web-link-wrap li a{
+.card-item .thumb .web-hov-box .web-link-wrap li a {
   display: flex;
-  gap:10px;
+  gap: 10px;
   align-items: center;
   justify-content: center;
   color: #fff;
 }
-.card-item .thumb .web-hov-box .web-link-wrap li a span{
+.card-item .thumb .web-hov-box .web-link-wrap li a span {
   font-weight: 600;
 }
-.card-item .thumb .web-hov-box .web-link-wrap li:hover{
+.card-item .thumb .web-hov-box .web-link-wrap li:hover {
   background-color: #fff;
 }
-.card-item .thumb .web-hov-box .web-link-wrap li:hover span{color:#000;}
-.card-item .thumb .web-hov-box .web-link-wrap li:hover .web-link{filter: invert(1);}
+.card-item .thumb .web-hov-box .web-link-wrap li:hover span {
+  color: #000;
+}
+.card-item .thumb .web-hov-box .web-link-wrap li:hover .web-link {
+  filter: invert(1);
+}
 /* 카드 하단 텍스트 영역 */
 .card-item .info {
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap:10px;
+  gap: 10px;
 }
 
-.card-item .info .tool{
+.card-item .info .tool {
   display: flex;
   gap: 20px;
 }
@@ -266,9 +274,198 @@
   color: #999999;
 }
 
-#detail .card-item .thumb img{
+#detail .card-item .thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
+/* 반응형 레이아웃 */
+@media (max-width: 1000px) {
+  .main {
+    height: 260px;
+    padding: 50px 30px 0;
+  }
+
+  .main .letter-boxes {
+    /* max-width: 600px; */
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .menu {
+    padding: 0 30px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu ul {
+    /* min-width: 760px; */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .menu ul li {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .menu.active {
+    top: 50px;
+    padding: 0 30px;
+  }
+
+  .wrap {
+    padding: 0 30px;
+  }
+
+  .cr3,
+  .cr2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-item .thumb {
+    height: 360px;
+  }
+
+  .card-item .thumb > img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  #detail .card-item .thumb > img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .card-item .info {
+    padding: 16px;
+  }
+  .pop .x-btn .bar{
+    background-color: black;
+  }
+}
+
+@media (max-width: 600px) {
+  .main {
+    height: 230px;
+    padding: 50px 16px 0;
+  }
+
+  .main .letter-boxes {
+    max-width: 360px;
+    gap: 4px;
+  }
+
+  .main .letter-boxes span {
+    width: 36px;
+    height: 40px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .menu {
+    padding: 0 16px;
+  }
+
+  .menu ul {
+    min-width: 720px;
+  }
+
+  .menu li a {
+    height: 48px;
+    font-size: 10px;
+  }
+
+  .menu.active {
+    top: 50px;
+    padding: 0 16px;
+  }
+
+  .wrap {
+    margin-top: 16px;
+    padding: 0 16px;
+  }
+
+  .section-box {
+    margin-bottom: 24px;
+  }
+
+  .section-header {
+    padding: 20px 16px;
+  }
+
+  .section-header h2 {
+    font-size: 16px;
+  }
+
+  .cr3,
+  .cr2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-item .thumb {
+    height: 300px;
+  }
+
+  .card-item .thumb > img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  #detail .card-item .thumb > img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .card-item .info {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .card-item .info .tool {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .card-item .info .desc {
+    word-break: keep-all;
+  }
+
+  /* 터치 화면에서도 웹 작업 링크를 바로 확인할 수 있도록 표시 */
+  .card-item .thumb .web-hov-box {
+    padding: 12px;
+    background-color: rgba(0, 0, 0, 0.65);
+  }
+
+  .card-item .thumb .web-hov-box .web-link-wrap {
+    gap: 8px;
+  }
+
+  .card-item .thumb .web-hov-box .web-link-wrap li {
+    padding: 8px 4px;
+  }
+
+  .card-item .thumb .web-hov-box .web-link-wrap li a {
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .pop .cont {
+    width: 100%;
+  }
+
+  .pop .x-btn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+  }
+
+}
