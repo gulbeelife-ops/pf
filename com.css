@@ -1137,15 +1137,31 @@ p {
   transform: rotate(-45deg);
 }
 
-.design-pop .cont {
+.design-pop .cont{
+  max-width: 900px;
+  width: 90%;
+  height: 100%;
+  overflow: auto;
+  margin: 0 auto;
+}
+
+.design-pop.ready .cont {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   min-width: 280px;
+  width: fit-content;
+  height: auto;
   padding: 40px;
   text-align: center;
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+.design-pop .cont .pop-img img {
+  width: 100%;
+}
+.design-pop .tit,
+.design-pop .pop-img {
+  display: none;
 }

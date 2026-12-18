@@ -364,6 +364,9 @@
             <div class="tit">
                 <p class="fs24 fw900">준비중입니다.</p>
             </div>
+            <div class="pop-img">
+                <img src="img/yuhan-report.png" alt="">
+            </div>
         </div>
     </div>
 </body>
@@ -477,17 +480,32 @@
     $('.design-pop .x-btn').on('click', closeDesignPop);
 
     $('.design-pop-btn').on('click', function () {
-        $('.design-pop').fadeIn(200).addClass('is-open');
+    
+    const $pop = $('.design-pop');
 
-        $('body').on('wheel.designPop mousewheel.designPop', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-        });
+    // 클릭한 버튼(.design-pop-btn)에 ready 클래스가 있는지 확인
+    if ($(this).hasClass('ready')) {
+        $pop.addClass('ready');
+        $pop.find('.tit').show();
+        $pop.find('.pop-img').hide();
+    } else {
+        $pop.removeClass('ready');
+        $pop.find('.tit').hide();
+        $pop.find('.pop-img').show();
+    }
 
-        if (window.myFullpage) {
-            myFullpage.setMouseWheelScrolling(false);
-            myFullpage.setAllowScrolling(false);
-        }
+    // 기존 팝업 열기 및 스크롤 제어
+    $pop.fadeIn(200).addClass('is-open');
+
+    $('body').on('wheel.designPop mousewheel.designPop', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    });
+
+    if (window.myFullpage) {
+        myFullpage.setMouseWheelScrolling(false);
+        myFullpage.setAllowScrolling(false);
+    }
     });
 
     $(document).on('keydown', function (e) {
