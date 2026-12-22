@@ -399,7 +399,7 @@ p {
 
 .sec2 .item {
   background-color: #fff;
-  border-radius: 20px;
+  /* border-radius: 20px; */
   padding: 20px;
 }
 
