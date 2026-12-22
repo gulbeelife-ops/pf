@@ -699,6 +699,31 @@ p {
 .sec4 .item3 .link-wrap li:hover::before {
   width: 100%;
 }
+.ping-dot {
+  position: absolute;
+  top:20px;
+  right: 20px;
+  width: 12px;
+  height: 12px;
+  background-color: #00854a;
+  border-radius: 50%;
+}
+
+.ping-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: #00854a;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
 @media(max-width:1440px){
   .sec3 .item1 .mockup-box,
   .sec4 .item1 .mockup-box {
