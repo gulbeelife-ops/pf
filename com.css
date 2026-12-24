@@ -644,6 +644,7 @@ p {
   grid-template-rows: 1fr 1fr 1fr 1fr;
 }
 .sec3 .item3 .link-wrap .dh-link{grid-row: 2 span;}
+.sec4 .item3 .link-wrap{grid-template-rows: 1fr 1fr;}
 .sec3 .item3 .link-wrap li,
 .sec4 .item3 .link-wrap li {
   border-bottom: 1px solid #333;
