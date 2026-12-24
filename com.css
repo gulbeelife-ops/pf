@@ -462,7 +462,8 @@ p {
 }
 .sec2 .item4 .list .ca-li {
   display: flex;
-  gap: 40px;
+  flex-direction: column;
+  gap: 10px;
 }
 
 @media (max-width: 1000px) {
